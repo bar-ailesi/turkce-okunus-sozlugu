@@ -156,3 +156,11 @@ Taco Bell,tako bel,yiyecek_gunluk,
 nugget,nagıt,yiyecek_gunluk,
 smoothie,smuti,yiyecek_gunluk,
 brunch,branç,yiyecek_gunluk,
+Aralık'ı,aralığı,kesme_eki,"Kesme işaretli özel adda ek: yazıda yumuşamaz, okurken yumuşar"
+Aralık'a,aralığa,kesme_eki,
+İstanbul'a,istanbula,kesme_eki,Yumuşama yoksa yalnız kesme işareti kalkar
+Zonguldak'a,zonguldağa,kesme_eki,
+Mehmet'e,mehmede,kesme_eki,
+Ahmet'in,ahmedin,kesme_eki,
+Türk'e,türke,kesme_eki,Tek heceli adlarda yumuşama olmaz
+NASA'nın,nasanın,kesme_eki,

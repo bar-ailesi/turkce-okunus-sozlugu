@@ -29,7 +29,7 @@ Türkçe sesler "ChatGPT"yi harf harf, "Google"ı İngilizce yazımıyla, "%59"u
 |---|---|
 | `yazim` | Metinde geçtiği hali |
 | `okunus` | Türkçe sese verilecek söyleniş |
-| `kategori` | yapay_zeka, teknoloji_marka, sosyal_medya, e_ticaret_kargo, kisaltma_tr, kisaltma_yabanci, birim, uzay, yiyecek_gunluk |
+| `kategori` | kesme_eki, yapay_zeka, teknoloji_marka, sosyal_medya, e_ticaret_kargo, kisaltma_tr, kisaltma_yabanci, birim, uzay, yiyecek_gunluk |
 | `not` | Gerekirse kullanım notu |
 
 ## Kullanım önerisi
@@ -37,6 +37,7 @@ Türkçe sesler "ChatGPT"yi harf harf, "Google"ı İngilizce yazımıyla, "%59"u
 - Uzun kalıpları önce uygulayın ("ChatGPT" → önce, "GPT" → sonra).
 - Tek harfli birimleri (`m`, `g`) yalnız bir sayıdan hemen sonra geldiğinde değiştirin.
 - `%` Türkçede sayıdan önce okunur: `%59` → "yüzde elli dokuz".
+- **Kesme işaretli özel ad + ek:** Türkçe seslerin çoğu kesme işaretini görünce eki ayrı okur ("Aralık'ı" → "aralık-ı"). Doğrusu, yazıda yumuşamayan son ünsüzün okurken yumuşamasıdır: **Aralık'ı → aralığı, Zonguldak'a → zonguldağa, Mehmet'e → mehmede**. Sese giden metinde kesme işaretini kaldırıp yumuşamış hali yazın (p→b, ç→c, t→d, k→ğ; "nk" → "ng"). Tek heceli adlarda yumuşama olmaz (Türk'e → türke). `kesme_eki` kategorisindeki satırlar örnektir.
 
 ## Kaynak ve sınırlar
 
