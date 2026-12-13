@@ -190,7 +190,8 @@ class Okuyucu:
                    lambda x: _sayi_ek(_rakam_metni(x.group(1)), x.group(2)), m)
         # eksi sayı ve düz sayılar
         m = re.sub(r"(?<![\w\d])-(\d)", r"eksi \1", m)
-        m = re.sub(r"(?<![\d])(\d{1,3}(?:\.\d{3})+|\d+(?:[.,]\d+)?)(?![\d])", lambda x: _rakam_metni(x.group(1)), m)
+        m = re.sub(r"(?<![\d" + _HARF + r"])(\d{1,3}(?:\.\d{3})+(?:,\d+)?|\d+(?:[.,]\d+)?)(?![\d])",
+                   lambda x: _rakam_metni(x.group(1)), m)
         # kalan kesme işaretleri (sözlükten gelen ya da sayıdan dönen sözcükler): eki yumuşatmadan bağla
         m = re.sub(r"([" + _HARF + r"])['’]([a-zçğıöşü]+)", r"\1\2", m)
         return re.sub(r"[ \t]{2,}", " ", m)

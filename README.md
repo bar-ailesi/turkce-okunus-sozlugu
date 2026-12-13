@@ -26,6 +26,8 @@ Türkçe sesler "ChatGPT"yi harf harf, "Google"ı İngilizce yazımıyla, "%59"u
 
 **1632 satır, 19 kategori.**
 
+**Hemen deneyin:** [tarayıcıda deneme sayfası](https://huggingface.co/spaces/barevreni/turkce-okunus-sozlugu) · [GitHub'daki kopyası](https://bar-ailesi.github.io/turkce-okunus-sozlugu/). Metni yapıştırın, okunuşunu görün ve tarayıcının Türkçe sesiyle ham metinle karşılaştırarak dinleyin.
+
 ## Hızlı kullanım
 
 ```python
@@ -41,7 +43,14 @@ python okut.py "Mehmet'e 21. yüzyılın 3. çeyreğinde 25°C'de 5 km yürüdü
 # mehmede yirmi birinci yüzyılın üçüncü çeyreğinde yirmi beş santigrat derecede beş kilometre yürüdüğünü söyle.
 ```
 
-`okut.py` şunları yapar (ek kütüphane gerekmez):
+JavaScript (tarayıcı ya da Node), aynı kurallarla:
+
+```js
+const okuyucu = TurkceOkunus.okuyucuKur(okunusCsvMetni);   // <script src="okut.js">
+okuyucu.okut("Saat 14:05'te Zoom'da buluşalım.");          // "Saat on dört sıfır beşte zumda buluşalım."
+```
+
+`okut.py` ve `okut.js` şunları yapar (ek kütüphane gerekmez):
 
 - Sözlükteki her satırı uygular: uzun kalıplar önce, sözcük sınırlarına dikkat ederek ("ChatGPT" önce, "GPT" sonra).
 - Tek harfli birimleri (`m`, `g`, `L`, `W`…) yalnız bir sayıdan hemen sonra geldiğinde değiştirir; "m harfi" olduğu gibi kalır.
@@ -102,16 +111,18 @@ python okut.py "Mehmet'e 21. yüzyılın 3. çeyreğinde 25°C'de 5 km yürüdü
 |---|---|
 | `okunus.csv` | Sözlük |
 | `okut.py` | Metni okunuşa çeviren araç (`okut`, `sayi`, `sira`, `ek_bagla`) |
+| `okut.js` | Aynı araç, tarayıcı/Node için; 1.687 örnekte Python sürümüyle birebir aynı sonucu verir |
+| `index.html` | Tarayıcıda deneme sayfası |
 | `test_okut.py` | Testler (`python -m pytest -q`) |
 
 ## Sürümler
 
-- **2.0** (Aralık 2026): 165 satırdan 1632 satıra çıktı; otomotiv, moda, spor, oyun, finans, uygulamalar, yer adları, iş İngilizcesi gibi yeni kategoriler eklendi. `okut.py` aracı ve testleri eklendi.
+- **2.0** (Aralık 2026): 165 satırdan 1632 satıra çıktı; otomotiv, moda, spor, oyun, finans, uygulamalar, yer adları, iş İngilizcesi gibi yeni kategoriler eklendi. `okut.py` ve `okut.js` araçları, testler ve tarayıcıda deneme sayfası eklendi.
 - **1.0** (Kasım 2026): İlk sürüm, 165 satır.
 
 ## Lisans
 
-Veri: CC BY 4.0. Kullanırken "Bar Evreni — Türkçe Okunuş Sözlüğü" diye kaynak göstermeniz yeterli. `okut.py` ve testler: Apache-2.0.
+Veri: CC BY 4.0. Kullanırken "Bar Evreni — Türkçe Okunuş Sözlüğü" diye kaynak göstermeniz yeterli. `okut.py`, `okut.js`, `index.html` ve testler: Apache-2.0.
 
 Hazırlayan: **[Bar Evreni](https://huggingface.co/barevreni)** · insanlara yardım için geliştirilen Türkçe yapay zekâ · [@bar.evreni](https://www.instagram.com/bar.evreni/)
 

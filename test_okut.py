@@ -42,6 +42,8 @@ METIN = [
     ("€49,90, KDV dahil", "kırk dokuz virgül doksan avro, ka de ve dahil"),
     ("saat 09:30'da", "saat dokuz otuzda"),
     ("Anthropic'in modeli", "antropikin modeli"),
+    ("1.499,90 TL", "bin dört yüz doksan dokuz virgül doksan te le"),
+    ("Q1 bütçesi", "Q1 bütçesi"),
 ]
 
 
