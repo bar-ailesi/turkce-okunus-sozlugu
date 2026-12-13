@@ -26,6 +26,8 @@ Türkçe sesler "ChatGPT"yi harf harf, "Google"ı İngilizce yazımıyla, "%59"u
 
 **1632 satır, 19 kategori.**
 
+> **Ana geliştirme bu depoda.** Güncellemeler, yeni satırlar ve araç geliştirmeleri burada yapılır. Yanlış bir okunuş gördüyseniz ya da satır eklemek istiyorsanız [katkı rehberine](KATKI.md) bakın; Issue ve Pull Request'leriniz memnuniyetle karşılanır. [Hugging Face'teki kopya](https://huggingface.co/datasets/barevreni/turkce-okunus-sozlugu) buradan ara sıra yeni sürüm olarak yenilenir.
+
 **Hemen deneyin:** [tarayıcıda deneme sayfası](https://huggingface.co/spaces/barevreni/turkce-okunus-sozlugu) · [GitHub'daki kopyası](https://bar-ailesi.github.io/turkce-okunus-sozlugu/). Metni yapıştırın, okunuşunu görün ve tarayıcının Türkçe sesiyle ham metinle karşılaştırarak dinleyin.
 
 ## Hızlı kullanım
