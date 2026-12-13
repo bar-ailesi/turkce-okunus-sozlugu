@@ -129,3 +129,5 @@ Veri: CC BY 4.0. Kullanırken "Bar Evreni — Türkçe Okunuş Sözlüğü" diye
 Hazırlayan: **[Bar Evreni](https://huggingface.co/barevreni)** · insanlara yardım için geliştirilen Türkçe yapay zekâ · [@bar.evreni](https://www.instagram.com/bar.evreni/)
 
 Diğer araçlar: [Türkçe Gizli Komut Dedektörü](https://huggingface.co/spaces/barevreni/turkce-gizli-komut-dedektoru) · [Merak Reel](https://huggingface.co/spaces/barevreni/merak-reel) · [Afet Durum Kartı](https://huggingface.co/spaces/barevreni/afet-durum-karti) · [Odug: çocuklar için bilim](https://bar-ailesi.github.io/odug/)
+
+Bar Ailesi'nin bütün araçları: **[bar-ailesi.github.io](https://bar-ailesi.github.io/)**
