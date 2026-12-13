@@ -10,8 +10,9 @@ tags:
 - tts
 - pronunciation
 - text-normalization
+- g2p
 size_categories:
-- n<1K
+- 1K<n<10K
 configs:
 - config_name: default
   data_files: okunus.csv
@@ -19,32 +20,99 @@ configs:
 
 # Türkçe Okunuş Sözlüğü
 
-Türkçe metin okuma (TTS) sistemlerinin sık takıldığı yabancı marka adları, yapay zekâ terimleri, kısaltmalar ve birimler için **Türkçe söyleniş** tablosu.
+Türkçe metin okuma (TTS) sistemlerinin sık takıldığı yabancı marka adları, yapay zekâ terimleri, kısaltmalar, birimler ve yer adları için **Türkçe söyleniş** tablosu. Yanında metni tek satırla okunuşa çeviren küçük bir araç (`okut.py`) vardır.
 
-Türkçe sesler "ChatGPT"yi harf harf, "Google"ı İngilizce yazımıyla, "%59"u yanlış sırayla okuyabiliyor. Bu tablo, metni sese göndermeden önce düzeltmek için hazırlandı. Ekrandaki yazı ve altyazı değişmez; yalnız sese giden metin değişir.
+Türkçe sesler "ChatGPT"yi harf harf, "Google"ı İngilizce yazımıyla, "%59"u yanlış sırayla okuyabiliyor. "13.12.2026"yı, "14:05"i, "Mehmet'e"yi de çoğu zaman yanlış okuyor. Bu tablo ve araç, metni sese göndermeden önce düzeltmek için hazırlandı. Ekrandaki yazı ve altyazı değişmez; yalnız sese giden metin değişir.
+
+**1632 satır, 19 kategori.**
+
+## Hızlı kullanım
+
+```python
+from okut import okut
+
+okut("ChatGPT'ye 13.12.2026 saat 14:05'te sordum, %59 indirimle 1.250 TL ödedim.")
+# "çet ci pi tiye on üç aralık iki bin yirmi altı saat on dört sıfır beşte sordum,
+#  yüzde elli dokuz indirimle bin iki yüz elli te le ödedim."
+```
+
+```bash
+python okut.py "Mehmet'e 21. yüzyılın 3. çeyreğinde 25°C'de 5 km yürüdüğünü söyle."
+# mehmede yirmi birinci yüzyılın üçüncü çeyreğinde yirmi beş santigrat derecede beş kilometre yürüdüğünü söyle.
+```
+
+`okut.py` şunları yapar (ek kütüphane gerekmez):
+
+- Sözlükteki her satırı uygular: uzun kalıplar önce, sözcük sınırlarına dikkat ederek ("ChatGPT" önce, "GPT" sonra).
+- Tek harfli birimleri (`m`, `g`, `L`, `W`…) yalnız bir sayıdan hemen sonra geldiğinde değiştirir; "m harfi" olduğu gibi kalır.
+- Sayıları Türkçe yazıya çevirir: `1.250` → bin iki yüz elli, `3,5` → üç virgül beş, `-3` → eksi üç.
+- Yüzde ve binde sayıdan önce okunur: `%59` → yüzde elli dokuz.
+- Para sembolü sayıdan sonra okunur: `$5` → beş dolar, `€49,90` → kırk dokuz virgül doksan avro.
+- Tarih ve saat: `13.12.2026` → on üç aralık iki bin yirmi altı, `09:30` → dokuz otuz, `20:00` → yirmi.
+- Sıra sayısı: `21. yüzyıl` → yirmi birinci yüzyıl (noktadan sonra küçük harfle devam ediyorsa).
+- Kesme işaretli ekler: sözlükte olmayan özel adlarda okurken yumuşama kuralı uygulanır (**Mehmet'e → mehmede, Zonguldak'a → zonguldağa**; tek heceli adlar yumuşamaz: Türk'e → türke). Sayılarda da: `4'e` → dörde, `2026'da` → iki bin yirmi altıda.
 
 ## Sütunlar
 
 | Sütun | Açıklama |
 |---|---|
-| `yazim` | Metinde geçtiği hali |
+| `yazim` | Metinde geçtiği hali (büyük/küçük harfe duyarlı) |
 | `okunus` | Türkçe sese verilecek söyleniş |
-| `kategori` | kesme_eki, yapay_zeka, teknoloji_marka, sosyal_medya, e_ticaret_kargo, kisaltma_tr, kisaltma_yabanci, birim, uzay, yiyecek_gunluk |
-| `not` | Gerekirse kullanım notu |
+| `kategori` | Aşağıdaki tabloya bakın |
+| `not` | Gerekirse kullanım notu. "yalnız sayıdan sonra" yazan satırlar tek başına değiştirilmemelidir. |
 
-## Kullanım önerisi
+## Kategoriler
+
+| Kategori | İçerik | Satır |
+|---|---|---|
+| `yapay_zeka` | Yapay zekâ | 77 |
+| `teknoloji_marka` | Teknoloji markaları ve yazılım | 137 |
+| `sosyal_medya` | Sosyal medya | 67 |
+| `uygulama_hizmet` | Uygulamalar ve hizmetler | 44 |
+| `e_ticaret_kargo` | E-ticaret, ödeme, kargo | 67 |
+| `kisaltma_tr` | Türkçe kısaltmalar ve unvanlar | 142 |
+| `kisaltma_yabanci` | Yabancı kısaltmalar | 151 |
+| `birim` | Birimler ve semboller | 80 |
+| `uzay` | Uzay | 68 |
+| `otomotiv` | Otomotiv | 59 |
+| `moda_marka` | Moda ve kozmetik | 60 |
+| `yiyecek_gunluk` | Yiyecek ve içecek | 84 |
+| `spor` | Spor | 46 |
+| `oyun` | Oyunlar | 61 |
+| `finans_kripto` | Finans ve kripto | 57 |
+| `is_ingilizcesi` | İş ve günlük İngilizce | 152 |
+| `yer_adi` | Yabancı yer adları | 94 |
+| `saglik_bilim` | Sağlık, bilim, ünlü adlar | 77 |
+| `kesme_eki` | Kesme işaretli ekler | 109 |
+
+## Kendi uygulamanızda kullanırken
 
 - Uzun kalıpları önce uygulayın ("ChatGPT" → önce, "GPT" → sonra).
-- Tek harfli birimleri (`m`, `g`) yalnız bir sayıdan hemen sonra geldiğinde değiştirin.
-- `%` Türkçede sayıdan önce okunur: `%59` → "yüzde elli dokuz".
-- **Kesme işaretli özel ad + ek:** Türkçe seslerin çoğu kesme işaretini görünce eki ayrı okur ("Aralık'ı" → "aralık-ı"). Doğrusu, yazıda yumuşamayan son ünsüzün okurken yumuşamasıdır: **Aralık'ı → aralığı, Zonguldak'a → zonguldağa, Mehmet'e → mehmede**. Sese giden metinde kesme işaretini kaldırıp yumuşamış hali yazın (p→b, ç→c, t→d, k→ğ; "nk" → "ng"). Tek heceli adlarda yumuşama olmaz (Türk'e → türke). `kesme_eki` kategorisindeki satırlar örnektir.
+- Büyük/küçük harfe duyarlı eşleştirin: "OK" değişir, Türkçe "ok" değişmez.
+- `not` sütununda "yalnız sayıdan sonra" yazan birimleri yalnız bir sayıdan hemen sonra değiştirin.
+- **Kesme işaretli özel ad + ek:** Türkçe seslerin çoğu kesme işaretini görünce eki ayrı okur ("Aralık'ı" → "aralık-ı"). Doğrusu, yazıda yumuşamayan son ünsüzün okurken yumuşamasıdır (p→b, ç→c, t→d, k→ğ; "nk" → "ng"). `kesme_eki` kategorisindeki satırlar örnektir; `okut.py` bu kuralı sözlükte olmayan adlara da uygular.
 
 ## Kaynak ve sınırlar
 
-Tablo, Bar Evreni'nin Türkçe bilgilendirme videolarında [yazgı-tts](https://huggingface.co/erkamk/yazgi-tts-1) ile denenip kulakla kontrol edilen okunuşlardan ve günlük Türkçe kullanımdan derlendi. Bazı adların birden fazla yaygın söylenişi vardır; burada en yaygın olduğunu düşündüğümüz biri verildi. Öneri ve düzeltmeler için Community sekmesini kullanabilirsiniz.
+İlk satırlar, Bar Evreni'nin Türkçe bilgilendirme videolarında [yazgı-tts](https://huggingface.co/erkamk/yazgi-tts-1) ile denenip kulakla kontrol edilen okunuşlardan derlendi. Sonraki satırlar günlük Türkçe kullanımdaki yaygın söylenişlerden derlendi ve tek tek gözden geçirildi. Bazı adların birden fazla yaygın söylenişi vardır; burada en yaygın olduğunu düşündüğümüz biri verildi. Türkçede başka anlamı olan kısa yazımlar (ör. "ok", "fan", "EV", "UN") bilerek sözlüğe alınmadı. Öneri ve düzeltmeler için Community sekmesini kullanabilirsiniz.
+
+## Dosyalar
+
+| Dosya | İş |
+|---|---|
+| `okunus.csv` | Sözlük |
+| `okut.py` | Metni okunuşa çeviren araç (`okut`, `sayi`, `sira`, `ek_bagla`) |
+| `test_okut.py` | Testler (`python -m pytest -q`) |
+
+## Sürümler
+
+- **2.0** (Aralık 2026): 165 satırdan 1632 satıra çıktı; otomotiv, moda, spor, oyun, finans, uygulamalar, yer adları, iş İngilizcesi gibi yeni kategoriler eklendi. `okut.py` aracı ve testleri eklendi.
+- **1.0** (Kasım 2026): İlk sürüm, 165 satır.
 
 ## Lisans
 
-CC BY 4.0. Kullanırken "Bar Evreni — Türkçe Okunuş Sözlüğü" diye kaynak göstermeniz yeterli.
+Veri: CC BY 4.0. Kullanırken "Bar Evreni — Türkçe Okunuş Sözlüğü" diye kaynak göstermeniz yeterli. `okut.py` ve testler: Apache-2.0.
 
-Hazırlayan: **Bar Evreni** · insanlara yardım için geliştirilen Türkçe yapay zekâ · [@bar.evreni](https://www.instagram.com/bar.evreni/)
+Hazırlayan: **[Bar Evreni](https://huggingface.co/barevreni)** · insanlara yardım için geliştirilen Türkçe yapay zekâ · [@bar.evreni](https://www.instagram.com/bar.evreni/)
+
+Diğer araçlar: [Türkçe Gizli Komut Dedektörü](https://huggingface.co/spaces/barevreni/turkce-gizli-komut-dedektoru) · [Merak Reel](https://huggingface.co/spaces/barevreni/merak-reel) · [Afet Durum Kartı](https://huggingface.co/spaces/barevreni/afet-durum-karti) · [Odug: çocuklar için bilim](https://bar-ailesi.github.io/odug/)
