@@ -24,7 +24,7 @@ Türkçe metin okuma (TTS) sistemlerinin sık takıldığı yabancı marka adlar
 
 Türkçe sesler "ChatGPT"yi harf harf, "Google"ı İngilizce yazımıyla, "%59"u yanlış sırayla okuyabiliyor. "13.12.2026"yı, "14:05"i, "Mehmet'e"yi de çoğu zaman yanlış okuyor. Bu tablo ve araç, metni sese göndermeden önce düzeltmek için hazırlandı. Ekrandaki yazı ve altyazı değişmez; yalnız sese giden metin değişir.
 
-**1632 satır, 19 kategori.**
+**1704 satır, 19 kategori.**
 
 > **Ana geliştirme bu depoda.** Güncellemeler, yeni satırlar ve araç geliştirmeleri burada yapılır. Yanlış bir okunuş gördüyseniz ya da satır eklemek istiyorsanız [katkı rehberine](KATKI.md) bakın; Issue ve Pull Request'leriniz memnuniyetle karşılanır. [Hugging Face'teki kopya](https://huggingface.co/datasets/barevreni/turkce-okunus-sozlugu) buradan ara sıra yeni sürüm olarak yenilenir.
 
@@ -76,24 +76,24 @@ okuyucu.okut("Saat 14:05'te Zoom'da buluşalım.");          // "Saat on dört s
 
 | Kategori | İçerik | Satır |
 |---|---|---|
-| `yapay_zeka` | Yapay zekâ | 77 |
-| `teknoloji_marka` | Teknoloji markaları ve yazılım | 137 |
-| `sosyal_medya` | Sosyal medya | 67 |
-| `uygulama_hizmet` | Uygulamalar ve hizmetler | 44 |
+| `yapay_zeka` | Yapay zekâ | 78 |
+| `teknoloji_marka` | Teknoloji markaları ve yazılım | 138 |
+| `sosyal_medya` | Sosyal medya | 68 |
+| `uygulama_hizmet` | Uygulamalar ve hizmetler | 46 |
 | `e_ticaret_kargo` | E-ticaret, ödeme, kargo | 67 |
 | `kisaltma_tr` | Türkçe kısaltmalar ve unvanlar | 142 |
-| `kisaltma_yabanci` | Yabancı kısaltmalar | 151 |
+| `kisaltma_yabanci` | Yabancı kısaltmalar | 157 |
 | `birim` | Birimler ve semboller | 80 |
-| `uzay` | Uzay | 68 |
+| `uzay` | Uzay | 71 |
 | `otomotiv` | Otomotiv | 59 |
 | `moda_marka` | Moda ve kozmetik | 60 |
 | `yiyecek_gunluk` | Yiyecek ve içecek | 84 |
-| `spor` | Spor | 46 |
+| `spor` | Spor | 47 |
 | `oyun` | Oyunlar | 61 |
-| `finans_kripto` | Finans ve kripto | 57 |
-| `is_ingilizcesi` | İş ve günlük İngilizce | 152 |
-| `yer_adi` | Yabancı yer adları | 94 |
-| `saglik_bilim` | Sağlık, bilim, ünlü adlar | 77 |
+| `finans_kripto` | Finans ve kripto | 60 |
+| `is_ingilizcesi` | İş ve günlük İngilizce | 156 |
+| `yer_adi` | Yabancı yer adları | 96 |
+| `saglik_bilim` | Sağlık, bilim, ünlü adlar | 125 |
 | `kesme_eki` | Kesme işaretli ekler | 109 |
 
 ## Kendi uygulamanızda kullanırken
@@ -119,6 +119,7 @@ okuyucu.okut("Saat 14:05'te Zoom'da buluşalım.");          // "Saat on dört s
 
 ## Sürümler
 
+- **2.1** (23 Aralık 2026): 72 yeni satır. Bar'ın merak defterinde en sık geçen yabancı bilim terimleri, ünlü adlar, kurumlar ve kısaltmalar (Noam Chomsky, Lynn Margulis, LIGO, ARPANET, TCP, Velociraptor, New York Times gibi).
 - **2.0** (Aralık 2026): 165 satırdan 1632 satıra çıktı; otomotiv, moda, spor, oyun, finans, uygulamalar, yer adları, iş İngilizcesi gibi yeni kategoriler eklendi. `okut.py` ve `okut.js` araçları, testler ve tarayıcıda deneme sayfası eklendi.
 - **1.0** (Kasım 2026): İlk sürüm, 165 satır.
 
